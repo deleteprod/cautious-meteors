@@ -1,0 +1,24 @@
+[package]
+name = "flight_planner"
+version = "0.1.0"
+edition = "2021"
+description = "VFR/IFR flight planning tool for UK/Europe pilots"
+
+[[bin]]
+name = "flight_planner"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "=4.4.18", features = ["derive", "env"] }
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+crossterm = "0.25"
+chrono = { version = "0.4", features = ["serde"] }
+anyhow = "1"
+thiserror = "1"
+minreq = { version = "=2.11.0", features = ["https-rustls"] }
+
+[[bin]]
+name = "flight_planner_ui"
+path = "src/ui_main.rs"
